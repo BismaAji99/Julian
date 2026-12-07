@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #e8d2bb, #c8a98e);
+  color: #76563f;
+  overflow-x: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #fffaf3;
+  border: 1px solid #ffffff;
+  border-radius: 25px;
+  box-shadow: 0 15px 45px #65452b30;
+  position: relative;
+  z-index: 2;
+}
+
+.top-heart {
+  font-size: 48px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.13); }
+}
+
+.small-title {
+  letter-spacing: 3px;
+  font-size: 11px;
+  color: #ad8a6d;
+  margin-top: 15px;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 15px 0;
+  color: #79583f;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #a1846c;
+}
+
+button {
+  margin-top: 22px;
+  padding: 14px 27px;
+  border: none;
+  border-radius: 30px;
+  background: #a98263;
+  color: white;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #89674d;
+  transform: translateY(-2px);
+}
+
+#content {
+  display: none;
+  margin-top: 28px;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message {
+  background: #f4e9dc;
+  border-radius: 18px;
+  padding: 23px 18px;
+  text-align: left;
+}
+
+.message h2 {
+  text-align: center;
+  font-size: 21px;
+  color: #79583f;
+}
+
+.message p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #765c48;
+}
+
+.signature {
+  text-align: center;
+  margin-top: 18px;
+  color: #a17b5c;
+  font-style: italic;
+}
+
+.music-title {
+  margin: 25px 0 12px;
+  font-size: 14px;
+  color: #8e7057;
+}
+
+.spotify {
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 13px;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #b1947a;
+}
+
+/* Bunga yang bermekaran */
+.flower {
+  position: fixed;
+  bottom: -50px;
+  left: var(--x);
+  font-size: var(--size);
+  z-index: 1;
+  pointer-events: none;
+  animation: bloom var(--duration) ease-out var(--delay) forwards;
+}
+
+@keyframes bloom {
+  0% {
+    transform: translateY(0) scale(0) rotate(0);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-20vh) scale(1.2) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(.8) rotate(300deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="top-heart">🤎</div>
+
+  <div class="small-title">
+    A LITTLE LETTER FOR YOU
+  </div>
+
+  <h1>Hey, My Favorite Person</h1>
+
+  <p class="subtitle">
+    I made something little for you.<br>
+    Just a reminder that you're doing amazing.
+  </p>
+
+  <button onclick="openLetter()">
+    Open Your Letter ♡
+  </button>
+
+  <div id="content">
+
+    <div class="message">
+
+      <h2>Hey babe, ♡</h2>
+
+      <p>
+        Hey babe, just wanted to remind you how amazing you're doing.
+        I see how hard you work every single day, and I am so, so proud
+        of everything you've accomplished. Get that bag today, but take
+        care of yourself too. Love you more than words!
+      </p>
+
+      <div class="signature">
+        Always cheering for you ♡
+      </div>
+
+    </div>
+
+    <div class="music-title">
+      ♫ A little song for you
+      <br>
+      <strong>Blessed — Daniel Caesar</strong>
+    </div>
+
+    <iframe
+      class="spotify"
+      src="https://open.spotify.com/embed/track/0KyzXQhY2yzcb1FYCHkZc2?utm_source=generator"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <div class="footer">
+      Made with love, just for you 🤎
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+let opened = false;
+
+function openLetter() {
+
+  document.getElementById("content").style.display = "block";
+
+  if (opened) return;
+  opened = true;
+
+  const flowers = ["🌷", "🌸", "🌼", "🤎", "✨"];
+
+  for (let i = 0; i < 30; i++) {
+
+    const flower = document.createElement("span");
+
+    flower.className = "flower";
+
+    flower.textContent =
+      flowers[Math.floor(Math.random() * flowers.length)];
+
+    flower.style.setProperty(
+      "--x", Math.random() * 100 + "vw"
+    );
+
+    flower.style.setProperty(
+      "--size", (20 + Math.random() * 20) + "px"
+    );
+
+    flower.style.setProperty(
+      "--duration", (4 + Math.random() * 3) + "s"
+    );
+
+    flower.style.setProperty(
+      "--delay", Math.random() * 1.5 + "s"
+    );
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 8500);
+  }
+}
+</script>
+
+</body>
+</html>
